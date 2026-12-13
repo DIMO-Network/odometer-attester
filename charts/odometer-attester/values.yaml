@@ -58,7 +58,7 @@ app:
   image:
     repository: dimozone/odometer-attester
     pullPolicy: IfNotPresent
-    tag: 4d7f0cf
+    tag: 81eb1d8
   securityContext:
     allowPrivilegeEscalation: false
     capabilities:
@@ -101,6 +101,7 @@ ingress:
     external-dns.alpha.kubernetes.io/cloudflare-proxied: 'true'
     nginx.ingress.kubernetes.io/backend-protocol: HTTP
     nginx.ingress.kubernetes.io/ssl-passthrough: 'false'
+    nginx.ingress.kubernetes.io/limit-rps: '50'
     external-dns.alpha.kubernetes.io/hostname: odometer-attester.dev.dimo.zone
   hosts:
     - host: odometer-attester.dev.dimo.zone
