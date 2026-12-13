@@ -91,22 +91,14 @@ service:
       port: 80
       targetPort: http
       protocol: TCP
-ingress:
+# Public entry on the shared Gateway (templates/httproute.yaml).
+route:
   enabled: true
-  className: nginx
-  annotations:
-    nginx.ingress.kubernetes.io/auth-tls-secret: ingress/cf-origin-ca
-    nginx.ingress.kubernetes.io/auth-tls-verify-client: 'on'
-    external-dns.alpha.kubernetes.io/cloudflare-proxied: 'true'
-    nginx.ingress.kubernetes.io/backend-protocol: HTTP
-    nginx.ingress.kubernetes.io/ssl-passthrough: 'false'
-    external-dns.alpha.kubernetes.io/hostname: odometer-attester.dev.dimo.zone
-  hosts:
-    - host: odometer-attester.dev.dimo.zone
-      paths:
-        - path: /
-          pathType: ImplementationSpecific
-  tls: []
+  hostnames:
+  - odometer-attester.dev.dimo.zone
+  paths:
+  - path: /
+    type: PathPrefix
 autoscaling:
   enabled: false
   minReplicas: 1
