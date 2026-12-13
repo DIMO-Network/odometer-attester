@@ -19,7 +19,6 @@ ingress:
     external-dns.alpha.kubernetes.io/cloudflare-proxied: 'true'
     nginx.ingress.kubernetes.io/backend-protocol: HTTP
     nginx.ingress.kubernetes.io/ssl-passthrough: 'false'
-    nginx.ingress.kubernetes.io/limit-rps: '50'
     external-dns.alpha.kubernetes.io/hostname: odometer-attester.dimo.zone
   hosts:
     - host: odometer-attester.dimo.zone
