@@ -10,19 +10,7 @@ enclave:
     ENCLAVE_MEMORY_SIZE: "1000"
     ENCLAVE_CID: "16"
     ENCLAVE_DEBUG_MODE: null
-ingress:
-  enabled: true
-  className: nginx
-  annotations:
-    nginx.ingress.kubernetes.io/auth-tls-secret: ingress/cf-origin-ca
-    nginx.ingress.kubernetes.io/auth-tls-verify-client: 'on'
-    external-dns.alpha.kubernetes.io/cloudflare-proxied: 'true'
-    nginx.ingress.kubernetes.io/backend-protocol: HTTP
-    nginx.ingress.kubernetes.io/ssl-passthrough: 'false'
-    external-dns.alpha.kubernetes.io/hostname: odometer-attester.dimo.zone
-  hosts:
-    - host: odometer-attester.dimo.zone
-      paths:
-        - path: /
-          pathType: ImplementationSpecific
-  tls: []
+# Public entry on the shared Gateway (templates/httproute.yaml).
+route:
+  hostnames:
+  - odometer-attester.dimo.zone
