@@ -57,7 +57,7 @@ app:
   image:
     repository: dimozone/odometer-attester
     pullPolicy: IfNotPresent
-    tag: c5f3c33
+    tag: f9f1e1e
   securityContext:
     allowPrivilegeEscalation: false
     capabilities:
@@ -91,14 +91,13 @@ service:
       port: 80
       targetPort: http
       protocol: TCP
-# Public entry on the shared Gateway (templates/httproute.yaml).
 route:
   enabled: true
   hostnames:
-  - odometer-attester.dev.dimo.zone
+    - odometer-attester.dev.dimo.zone
   paths:
-  - path: /
-    type: PathPrefix
+    - path: /
+      type: PathPrefix
 autoscaling:
   enabled: false
   minReplicas: 1
