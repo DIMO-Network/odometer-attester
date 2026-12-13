@@ -43,7 +43,6 @@ bridge:
       protocol: TCP
       identities:
         - dev.serviceaccount.identity.linkerd.cluster.local
-        - ingress-ingress-nginx.ingress.serviceaccount.identity.linkerd.cluster.local
         - traefik.ingress.serviceaccount.identity.linkerd.cluster.local
   resources:
     limits:
