@@ -57,7 +57,7 @@ app:
   image:
     repository: dimozone/odometer-attester
     pullPolicy: IfNotPresent
-    tag: 9ee0215
+    tag: 4666ea2
   securityContext:
     allowPrivilegeEscalation: false
     capabilities:
